@@ -1,0 +1,19 @@
+# Downloaded/cached boot files
+boot/vmlinuz-*
+boot/initramfs-*
+boot/modloop-*
+boot/armhf-rootfs.tar.gz
+boot/_*
+
+# Build artifacts
+build/
+*.so
+*.ko
+*.o
+
+# QEMU serial logs
+*_serial.txt
+
+# Temp files
+_initrd_extract/
+*.tmp

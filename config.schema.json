@@ -1,0 +1,132 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "QEMU ARM Toolkit Project Config",
+    "type": "object",
+    "required": ["name", "binaryPath"],
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Project display name"
+        },
+        "description": {
+            "type": "string"
+        },
+        "requireAdmin": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether QEMU needs admin privileges (e.g., for physical disk access)"
+        },
+        "memory": {
+            "type": "string",
+            "default": "1024",
+            "description": "QEMU memory in MB"
+        },
+        "kernel": {
+            "type": "string",
+            "description": "Path to aarch64 kernel (default: boot/vmlinuz-virt)"
+        },
+        "baseInitrd": {
+            "type": "string",
+            "description": "Path to base Alpine initramfs (default: boot/initramfs-virt)"
+        },
+        "drives": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["file", "format"],
+                "properties": {
+                    "file": { "type": "string", "description": "Disk image path or \\\\.\\PhysicalDriveN" },
+                    "format": { "type": "string", "enum": ["raw", "qcow2", "vmdk"] },
+                    "interface": { "type": "string", "default": "virtio" },
+                    "snapshot": { "type": "boolean", "default": false },
+                    "readOnly": { "type": "boolean", "default": false },
+                    "description": { "type": "string" }
+                }
+            }
+        },
+        "modules": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Kernel modules to load at boot"
+        },
+        "partitions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["device", "mountPoint", "fsType"],
+                "properties": {
+                    "device": { "type": "string" },
+                    "mountPoint": { "type": "string" },
+                    "fsType": { "type": "string" },
+                    "readOnly": { "type": "boolean", "default": false }
+                }
+            }
+        },
+        "binaryPath": {
+            "type": "string",
+            "description": "Path to ARM binary on the mounted filesystem"
+        },
+        "stubLibrary": {
+            "type": "object",
+            "properties": {
+                "sourcePath": { "type": "string", "description": "Path to .so file on host" },
+                "targetPath": { "type": "string", "description": "Path inside initrd/boot environment" }
+            }
+        },
+        "kernelModule": {
+            "type": "object",
+            "properties": {
+                "sourcePath": { "type": "string" },
+                "targetPath": { "type": "string" }
+            }
+        },
+        "deviceNodes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["path", "major", "minor"],
+                "properties": {
+                    "path": { "type": "string" },
+                    "major": { "type": "integer" },
+                    "minor": { "type": "integer" }
+                }
+            }
+        },
+        "binaryPatches": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["offset", "bytes"],
+                "properties": {
+                    "description": { "type": "string" },
+                    "offset": { "type": "string", "description": "Hex file offset (without 0x prefix)" },
+                    "bytes": { "type": "array", "items": { "type": "integer" } }
+                }
+            }
+        },
+        "preRunCommands": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Shell commands to run before the binary"
+        },
+        "extraFiles": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "sourcePath": { "type": "string" },
+                    "targetPath": { "type": "string" }
+                }
+            }
+        },
+        "gpuDevice": {
+            "type": "string",
+            "default": "virtio-gpu-pci",
+            "description": "QEMU GPU device for SDL display"
+        },
+        "network": {
+            "type": "boolean",
+            "default": true
+        }
+    }
+}

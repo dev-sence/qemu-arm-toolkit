@@ -1,0 +1,36 @@
+{
+    "$schema": "../../config.schema.json",
+    "name": "Minimal ARM Boot",
+    "description": "Minimal example: boot an ARM32 binary in QEMU with a stub library",
+
+    "requireAdmin": false,
+    "memory": "512",
+
+    "modules": [
+        "virtio", "virtio_ring", "virtio_pci", "virtio_blk"
+    ],
+
+    "drives": [
+        {
+            "file": "path/to/your/disk.img",
+            "format": "raw",
+            "interface": "virtio",
+            "snapshot": true
+        }
+    ],
+
+    "partitions": [
+        { "device": "/dev/vda1", "mountPoint": "/mnt/target", "fsType": "ext4", "readOnly": true }
+    ],
+
+    "binaryPath": "/mnt/target/path/to/your/binary",
+
+    "stubLibrary": {
+        "sourcePath": "libstub.so",
+        "targetPath": "/lib/libstub.so"
+    },
+
+    "preRunCommands": [
+        "export HOME=/root"
+    ]
+}
